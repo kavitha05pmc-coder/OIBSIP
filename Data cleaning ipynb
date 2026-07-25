@@ -1,0 +1,561 @@
+{
+ "cells": [
+  {
+   "cell_type": "code",
+   "execution_count": 3,
+   "id": "9b29b587-c014-44c8-bd78-6ff18758aa61",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Libraries loaded successfully! ✅\n"
+     ]
+    }
+   ],
+   "source": [
+    "import pandas as pd\n",
+    "import numpy as np\n",
+    "import matplotlib.pyplot as plt\n",
+    "import seaborn as sns\n",
+    "\n",
+    "print(\"Libraries loaded successfully! ✅\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 7,
+   "id": "1c703eae-d217-4718-a2d9-f9553cc3977e",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Dataset loaded successfully! ✅\n",
+      "Shape: (891, 12)\n"
+     ]
+    },
+    {
+     "data": {
+      "text/html": [
+       "<div>\n",
+       "<style scoped>\n",
+       "    .dataframe tbody tr th:only-of-type {\n",
+       "        vertical-align: middle;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe tbody tr th {\n",
+       "        vertical-align: top;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe thead th {\n",
+       "        text-align: right;\n",
+       "    }\n",
+       "</style>\n",
+       "<table border=\"1\" class=\"dataframe\">\n",
+       "  <thead>\n",
+       "    <tr style=\"text-align: right;\">\n",
+       "      <th></th>\n",
+       "      <th>PassengerId</th>\n",
+       "      <th>Survived</th>\n",
+       "      <th>Pclass</th>\n",
+       "      <th>Name</th>\n",
+       "      <th>Sex</th>\n",
+       "      <th>Age</th>\n",
+       "      <th>SibSp</th>\n",
+       "      <th>Parch</th>\n",
+       "      <th>Ticket</th>\n",
+       "      <th>Fare</th>\n",
+       "      <th>Cabin</th>\n",
+       "      <th>Embarked</th>\n",
+       "    </tr>\n",
+       "  </thead>\n",
+       "  <tbody>\n",
+       "    <tr>\n",
+       "      <th>0</th>\n",
+       "      <td>1</td>\n",
+       "      <td>0</td>\n",
+       "      <td>3</td>\n",
+       "      <td>Braund, Mr. Owen Harris</td>\n",
+       "      <td>male</td>\n",
+       "      <td>22.0</td>\n",
+       "      <td>1</td>\n",
+       "      <td>0</td>\n",
+       "      <td>A/5 21171</td>\n",
+       "      <td>7.2500</td>\n",
+       "      <td>NaN</td>\n",
+       "      <td>S</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>1</th>\n",
+       "      <td>2</td>\n",
+       "      <td>1</td>\n",
+       "      <td>1</td>\n",
+       "      <td>Cumings, Mrs. John Bradley (Florence Briggs Th...</td>\n",
+       "      <td>female</td>\n",
+       "      <td>38.0</td>\n",
+       "      <td>1</td>\n",
+       "      <td>0</td>\n",
+       "      <td>PC 17599</td>\n",
+       "      <td>71.2833</td>\n",
+       "      <td>C85</td>\n",
+       "      <td>C</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>2</th>\n",
+       "      <td>3</td>\n",
+       "      <td>1</td>\n",
+       "      <td>3</td>\n",
+       "      <td>Heikkinen, Miss. Laina</td>\n",
+       "      <td>female</td>\n",
+       "      <td>26.0</td>\n",
+       "      <td>0</td>\n",
+       "      <td>0</td>\n",
+       "      <td>STON/O2. 3101282</td>\n",
+       "      <td>7.9250</td>\n",
+       "      <td>NaN</td>\n",
+       "      <td>S</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>3</th>\n",
+       "      <td>4</td>\n",
+       "      <td>1</td>\n",
+       "      <td>1</td>\n",
+       "      <td>Futrelle, Mrs. Jacques Heath (Lily May Peel)</td>\n",
+       "      <td>female</td>\n",
+       "      <td>35.0</td>\n",
+       "      <td>1</td>\n",
+       "      <td>0</td>\n",
+       "      <td>113803</td>\n",
+       "      <td>53.1000</td>\n",
+       "      <td>C123</td>\n",
+       "      <td>S</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>4</th>\n",
+       "      <td>5</td>\n",
+       "      <td>0</td>\n",
+       "      <td>3</td>\n",
+       "      <td>Allen, Mr. William Henry</td>\n",
+       "      <td>male</td>\n",
+       "      <td>35.0</td>\n",
+       "      <td>0</td>\n",
+       "      <td>0</td>\n",
+       "      <td>373450</td>\n",
+       "      <td>8.0500</td>\n",
+       "      <td>NaN</td>\n",
+       "      <td>S</td>\n",
+       "    </tr>\n",
+       "  </tbody>\n",
+       "</table>\n",
+       "</div>"
+      ],
+      "text/plain": [
+       "   PassengerId  Survived  Pclass  \\\n",
+       "0            1         0       3   \n",
+       "1            2         1       1   \n",
+       "2            3         1       3   \n",
+       "3            4         1       1   \n",
+       "4            5         0       3   \n",
+       "\n",
+       "                                                Name     Sex   Age  SibSp  \\\n",
+       "0                            Braund, Mr. Owen Harris    male  22.0      1   \n",
+       "1  Cumings, Mrs. John Bradley (Florence Briggs Th...  female  38.0      1   \n",
+       "2                             Heikkinen, Miss. Laina  female  26.0      0   \n",
+       "3       Futrelle, Mrs. Jacques Heath (Lily May Peel)  female  35.0      1   \n",
+       "4                           Allen, Mr. William Henry    male  35.0      0   \n",
+       "\n",
+       "   Parch            Ticket     Fare Cabin Embarked  \n",
+       "0      0         A/5 21171   7.2500   NaN        S  \n",
+       "1      0          PC 17599  71.2833   C85        C  \n",
+       "2      0  STON/O2. 3101282   7.9250   NaN        S  \n",
+       "3      0            113803  53.1000  C123        S  \n",
+       "4      0            373450   8.0500   NaN        S  "
+      ]
+     },
+     "execution_count": 7,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "url = \"https://raw.githubusercontent.com/datasciencedojo/datasets/master/titanic.csv\"\n",
+    "df = pd.read_csv(url)\n",
+    "print(\"Dataset loaded successfully! ✅\")\n",
+    "print(\"Shape:\", df.shape)\n",
+    "df.head()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 8,
+   "id": "a4958b47-cb09-4b9a-aff4-7a4fe3c03d7f",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "===== DATA QUALITY REPORT =====\n",
+      "Shape: (891, 12)\n",
+      "\n",
+      "Column names: ['PassengerId', 'Survived', 'Pclass', 'Name', 'Sex', 'Age', 'SibSp', 'Parch', 'Ticket', 'Fare', 'Cabin', 'Embarked']\n",
+      "\n",
+      "Null values per column:\n",
+      " PassengerId      0\n",
+      "Survived         0\n",
+      "Pclass           0\n",
+      "Name             0\n",
+      "Sex              0\n",
+      "Age            177\n",
+      "SibSp            0\n",
+      "Parch            0\n",
+      "Ticket           0\n",
+      "Fare             0\n",
+      "Cabin          687\n",
+      "Embarked         2\n",
+      "dtype: int64\n",
+      "\n",
+      "Duplicate rows: 0\n",
+      "\n",
+      "Data types:\n",
+      " PassengerId      int64\n",
+      "Survived         int64\n",
+      "Pclass           int64\n",
+      "Name               str\n",
+      "Sex                str\n",
+      "Age            float64\n",
+      "SibSp            int64\n",
+      "Parch            int64\n",
+      "Ticket             str\n",
+      "Fare           float64\n",
+      "Cabin              str\n",
+      "Embarked           str\n",
+      "dtype: object\n"
+     ]
+    }
+   ],
+   "source": [
+    "print(\"===== DATA QUALITY REPORT =====\")\n",
+    "print(\"Shape:\", df.shape)\n",
+    "print(\"\\nColumn names:\", df.columns.tolist())\n",
+    "print(\"\\nNull values per column:\\n\", df.isnull().sum())\n",
+    "print(\"\\nDuplicate rows:\", df.duplicated().sum())\n",
+    "print(\"\\nData types:\\n\", df.dtypes)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 9,
+   "id": "6f6cc465-33da-4842-8011-accdb61b7466",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Missing values fixed! ✅\n",
+      "\n",
+      "Null values after cleaning:\n",
+      "PassengerId      0\n",
+      "Survived         0\n",
+      "Pclass           0\n",
+      "Name             0\n",
+      "Sex              0\n",
+      "Age            177\n",
+      "SibSp            0\n",
+      "Parch            0\n",
+      "Ticket           0\n",
+      "Fare             0\n",
+      "Embarked         2\n",
+      "dtype: int64\n"
+     ]
+    },
+    {
+     "name": "stderr",
+     "output_type": "stream",
+     "text": [
+      "C:\\Users\\ELCOT\\AppData\\Local\\Temp\\ipykernel_3748\\1105304519.py:2: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.\n",
+      "Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).\n",
+      "\n",
+      "For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.\n",
+      "\n",
+      "See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html\n",
+      "  df['Age'].fillna(df['Age'].median(), inplace=True)\n",
+      "C:\\Users\\ELCOT\\AppData\\Local\\Temp\\ipykernel_3748\\1105304519.py:5: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.\n",
+      "Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).\n",
+      "\n",
+      "For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.\n",
+      "\n",
+      "See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html\n",
+      "  df['Embarked'].fillna(df['Embarked'].mode()[0], inplace=True)\n"
+     ]
+    }
+   ],
+   "source": [
+    "# Fill Age with median\n",
+    "df['Age'].fillna(df['Age'].median(), inplace=True)\n",
+    "\n",
+    "# Fill Embarked with mode\n",
+    "df['Embarked'].fillna(df['Embarked'].mode()[0], inplace=True)\n",
+    "\n",
+    "# Drop Cabin (too many missing values - 687!)\n",
+    "df.drop(columns=['Cabin'], inplace=True)\n",
+    "\n",
+    "print(\"Missing values fixed! ✅\")\n",
+    "print(\"\\nNull values after cleaning:\")\n",
+    "print(df.isnull().sum())"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 11,
+   "id": "2167ba35-cbd0-45ac-8be3-cf50763c6522",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Missing values fixed! ✅\n",
+      "\n",
+      "Null values after cleaning:\n",
+      "PassengerId    0\n",
+      "Survived       0\n",
+      "Pclass         0\n",
+      "Name           0\n",
+      "Sex            0\n",
+      "Age            0\n",
+      "SibSp          0\n",
+      "Parch          0\n",
+      "Ticket         0\n",
+      "Fare           0\n",
+      "Embarked       0\n",
+      "dtype: int64\n"
+     ]
+    }
+   ],
+   "source": [
+    "# Fill Age with median\n",
+    "df['Age'] = df['Age'].fillna(df['Age'].median())\n",
+    "\n",
+    "# Fill Embarked with mode\n",
+    "df['Embarked'] = df['Embarked'].fillna(df['Embarked'].mode()[0])\n",
+    "\n",
+    "print(\"Missing values fixed! ✅\")\n",
+    "print(\"\\nNull values after cleaning:\")\n",
+    "print(df.isnull().sum())"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 12,
+   "id": "244470f0-824b-42e5-82ed-656690c5d099",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Duplicates before: 0\n",
+      "Duplicates after: 0\n",
+      "Duplicates removed! ✅\n"
+     ]
+    }
+   ],
+   "source": [
+    "print(\"Duplicates before:\", df.duplicated().sum())\n",
+    "\n",
+    "df.drop_duplicates(inplace=True)\n",
+    "\n",
+    "print(\"Duplicates after:\", df.duplicated().sum())\n",
+    "print(\"Duplicates removed! ✅\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 13,
+   "id": "a0bcca4c-fba1-4e4b-8359-d2725d1b8018",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Data standardised! ✅\n",
+      "\n",
+      "Sex values: {'male': 577, 'female': 314}\n",
+      "Embarked values: {'S': 646, 'C': 168, 'Q': 77}\n"
+     ]
+    }
+   ],
+   "source": [
+    "# Standardise Sex column\n",
+    "df['Sex'] = df['Sex'].str.lower().str.strip()\n",
+    "\n",
+    "# Standardise Embarked column\n",
+    "df['Embarked'] = df['Embarked'].str.upper().str.strip()\n",
+    "\n",
+    "print(\"Data standardised! ✅\")\n",
+    "print(\"\\nSex values:\", df['Sex'].value_counts().to_dict())\n",
+    "print(\"Embarked values:\", df['Embarked'].value_counts().to_dict())"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 14,
+   "id": "2149bc56-0275-4303-bbc7-e2bf49d46656",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Data types fixed! ✅\n",
+      "\n",
+      "Data types:\n",
+      "PassengerId        str\n",
+      "Survived         int64\n",
+      "Pclass           int64\n",
+      "Name               str\n",
+      "Sex                str\n",
+      "Age            float64\n",
+      "SibSp            int64\n",
+      "Parch            int64\n",
+      "Ticket             str\n",
+      "Fare           float64\n",
+      "Embarked           str\n",
+      "dtype: object\n"
+     ]
+    }
+   ],
+   "source": [
+    "# Convert PassengerId to string\n",
+    "df['PassengerId'] = df['PassengerId'].astype(str)\n",
+    "\n",
+    "print(\"Data types fixed! ✅\")\n",
+    "print(\"\\nData types:\")\n",
+    "print(df.dtypes)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 15,
+   "id": "79cbb63e-701a-41b4-8ba3-1aefb1a39f5e",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Outliers found in Fare: 116\n"
+     ]
+    },
+    {
+     "data": {
+      "image/png": "iVBORw0KGgoAAAANSUhEUgAAAoQAAAGICAYAAADYnfGpAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAPYQAAD2EBqD+naQAAJjxJREFUeJzt3QeQXdV9P/CjAkgIECCB6L0KAREYMIaEMhTTAwZMMWBMDBhjYEjGNmWMGQdDMibEcejY9JgyBiNsg6mmOPTewRhELwYkBKiB7n9+J3Pf/73VarUrraS3Op/PzOrt3nv2trNP7/tOua9fVVVVAgCgWP3n9QEAADBvCYQAAIUTCAEACicQAgAUTiAEACicQAgAUDiBEACgcAIhAEDhBEJgvvPkk0+miy66KH3++eddLqP3ri/Qt/XzSSXQPh555JH02GOPdbpunXXWSVtuuWXqi8aPH5/uv//+9N5776XFFlssfelLX0rLL7/8bG3z0UcfzV+HHnpoGjBgQMu6M844I51wwglpwoQJaZFFFpnhsjnl+eefT/fee2/j54UWWigtvvjiae21105rrrlm6tev3xw5797U0+sL9G1aCKGNXH/99enb3/52+uMf/5gDVPPXyy+/nPqayZMnp+OOOy6NGDEi/ehHP0q33nprOvvss9Pqq6+e9thjj/T222/P8rbHjBmTr9XUqVO7VX7DDTdMhx12WFpggQXSnPanP/0pH9t1112X6+72229P5513Xg70K620Uvr3f//3WW5d6+l5z6qu9jM3ryUwdwycS/sBeuAnP/lJbhHsy7744ou022675UD0u9/9Lm233XaNdRFud95557T55punhx56KC211FJz/Hh22mmn/DU3HX/88S3nHSHwggsuyCH5nnvuSb/97W/naCvf/HQtgTlLIIQ+pKqq9Mtf/rLx84ILLphWXHHFtMUWW+Tvax999FH6zW9+k7bZZpu02mqrpf/93/9NL730Utphhx3Scsstl8t8+OGH6c9//nMuu/LKK+dtDBzYe/8lRItYtAhefPHFLaEoRAthHF+0NEVouvzyyxsta9FquP/++7eUj2O/66670j777JOGDh2a7r777tydGS655JLGce+1115pySWXnOG4twcffDB985vfnO48Z3YtIrQ+8cQT6Z/+6Z9yN+kdd9yRPv3003TAAQf06JrENo866qjchX7iiSfm847j6e6xdPe8u1u348aNy38bUS66sjfZZJPcnT2z/XR1LV999dV8vaZMmZJGjhyZRo8e3bK+47W87bbbctmtttoqLbPMMj26nkAvijGEQHs46aSTqnhaPvfcc52u/+KLL6rDDjus8bX33ntXyy+/fLXccstVjz32WKPcU089lbdz7rnnVjvuuGP+2njjjatbb701r//pT39aDRo0qNpkk02qr3/969Uqq6xSrb322tULL7zQa+eywQYbVEsuuWQ1derUGZbZfvvtq4EDB1Yff/xx/vnAAw/M59PRxRdf3HJdfvWrX1WjR4/Oy775zW82rsdrr72W159++ul53YQJExrb6GxZd6/FD37wg/y79957b7X++utXe+21VzVq1KgZnldc9yhfX++Oxo0bVw0YMKDadttte3QsMzvv7p5POO2006rBgwfneopym222Wf566623Zun6Rj0fccQRuT632Wabavfdd68WXXTRaquttqrefffd6a7lQw89lPexzz77VCNHjszHcvPNN8/wmgJzlkAIbRgIf/KTn1QXXnhhy9ekSZM6/Z0pU6ZUO+ywQ35h7xgI11hjjerBBx/Myz7//PPqzTffrM4///y87qKLLmqU/+yzz3I4WXfddXO52RXb69evXw58XTn55JPzsdx55509CoThlFNOycsmTpw4XfnuBsLuXos6xOy3336N328OYT0NhCFC2hJLLNHjY+nqvLu7jbPPPjuX+8UvftHy+w8//HA1duzYWbq+p556al523XXXNZY9//zz1bBhw1r+DuprefDBB1effPJJ42948803r9ZZZ51q2rRpM7xmwJxjUgm0oehS6zippHlw/yuvvJInLPzqV79Kl156aVp66aVzN150RTb7yle+krsBQ4xVi+7i008/PXchxqSA2uDBg9OPf/zj9Nxzz6U777yz02OKrty41Ujz1/vvv99p2eiyjDecw4YN6/I86/VRfl7o6bX41re+1ZhVG131syNmHUeX7awey+ycT5SL8ZtHH310y+9vvPHGedJLT0Vdx2ShGKKw5557NpbHrOrYRwwdiP03iwkrQ4YMyd/H5JSDDjooz85+4403erx/YPYZQwh9aFLJpEmT0je+8Y08AzTCXrx4x9jB1157La9/55138hi72t/93d+1/H7c9iXGeMV4sRgbFi/kIR7rcPLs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FE4gBAAonEAIAFA4gRAAoHACIQBA4QRCAIDCCYQAAIUTCAEACicQAgAUTiAEACicQAgAUDiBEACgcAIhAEDhBEIAgMIJhAAAhRMIAQAKJxACABROIAQAKJxACABQOIEQAKBwAiEAQOEEQgCAwgmEAACFEwgBAAonEAIAFE4gBAAonEAIAFA4gRAAoHACIQBA4QRCAIDCCYQAAIUTCAEACicQAgAUTiAEACicQAgAUDiBEACgcAIhAEDhBEIAgMIJhAAAhRMIAQAKJxACABROIAQAKJxACABQOIEQAKBwAiEAQOEEQgCAwgmEAACFEwgBAAonEAIAFE4gBAAonEAIAFC4gfP6AOgdn3/+eX789a9/ndZaa630ySefpN/85jdp0qRJaYEFFkhbbrlleuedd9Lf/va3NGjQoDRw4MD07rvvpokTJ6aqqvLv9uvXLy266KJpxRVXTG+99VYaMGBAWmqppdKqq66a3nvvvbTsssumJZdcMt18883p448/zmV33nnnvL3Y1nLLLZf22GOPtOCCC870eKdMmZJuuOGGvJ8RI0bkY4jvn3rqqbx+mWWWyfuK/a6wwgrpiCOOSIMHD87r4txOP/30XD72ecIJJ6RFFlmkW9cp9nvdddelu+++O7399ttp4YUXThtttFE66qijGtuf2fE2n2d9LG+++Wa+lrFu5ZVXbjnenmyvr+pJnXzxxRfpySefTB9++GGu4w022CD/rc1OvXalN651HOvxxx+fPvjggzRs2LD0H//xH/nYAXoiXifOP//89MYbb0z32jav9avqNNBDEQiGDh2axo8fnxZbbLE0p7344ovp8MMPTxdccEEOPF2V+XTk7mnakOEt6/p/+rc05Nkxna7riXo7XR3H3Hbeeeela665Jk2bNm1eH0p+Yd9nn33SkUce2eXxXnvttTkY9MQWW2yRX5Cff/756dats846ebtdifVXX311IwB3tv3TTjutW8cb5xl//xEUujrenmxvZtetXcUxd7dOIoifc845+c1JLcJ/nH+E6u5soyd641rvtddendZzBMJ4cwHQHSeddFL685//3O3Xit7S3bymy7iPixe8q666Kg0ZMmSu7nehhRaabtkmm2yS/9jieGb0Il4fb5SL8nXLZC1aLjt74Y1WzngiRfCI8jvssEO66KKL8mP8HMtnFkJjv82toaNHj255Zxbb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dRJlpk6d2uMyzBlHHXVU+vKXv5weeugh9dbm9txzz1xXzV+ROzo+ly688MLGc+lnP/tZp8+3mZVpO1WbO+qoo6plllmmuuKKK6orr7yyWnrppavvfve78/qwirb++utX++23X3XIIYdUw4YN67TMMccck+vq8ssvr/7nf/4n1+ERRxzR4zL0jptuuqkaPXp09d///d/VbbfdVp111lnVkCFDqtNPP72l3PHHH18NHz68uuyyy6pf//rX1XLLLVcddthhPS5D75g8eXI1cuTI6owzzqhuvfXW/DxZe+21q2222aal3Pe///1qySWXrC655JLqqquuqlZYYYX8/OxpGXrfOeecU40aNSomb+Y6VG/tbeWVV65OOOGE6r777mt8jR07tqXMiSeeWC2xxBLVxRdfXF199dXVSiutVB144IE9LtNu2joQvvrqq1X//v2r66+/vrHs2muvzctee+21eXpsJRs3blx+jFDRWSB84403ch1FXdWiDvv161f99a9/7XYZes8nn3wy3bJTTz21WmqppRo/v/3229WAAQNyyKvdeOONuU5eeumlbpeh90ybNq2aOHFiy7IxY8bkcPHee+/ln+Nx4MCB+Y1V8xuAKPPcc891uwy978knn8xvmO6///7pAqF6a99AeOGFF85w/QcffFAtsMACOejVol6jfp9++ulul2lHbd1lfOedd+aPyGvultx1113zZyffcccd8/TYSjazj8CJeos3G7vssktjWTSbDxw4sFFv3SlD7xkyZMh0yxZZZJHchVHfeepPf/pTHo4Rz7FadFMuuOCC6fbbb+92GXpP/F83aNCgxs9RV/fcc09aaaWV0hJLLJGX3XXXXbnLvrlOYljAwgsv3KiT7pShd3322Wdpv/32y0Nhll9++enWq7f2de6556att946HXTQQemGG25oWXf33Xfn/zd32223xrJtttkmLbrooum2227rdpl21NaBcOzYsWnJJZds+Q8xvo//CGMd7SnqJupo8ODBjWVx485hw4Y16q07ZZizH8oe42JiTFqEjrpO4vM4IyjWFlhggbTUUku11NvMytD7YrzfZpttllZcccV0yy235GAeb57qOolgt/jiizfKx7qll166pd5mVobedcwxx6RNN9007b333p2uV2/tadVVV02HHnpoOvnkk9M666yTx1v/+Mc/bqm3eAMcr1W1AQMGpBEjRrQ832ZWph393/8obSoSdmd3AI8Q0faDMwvWnXpTt/NOXPt99903B4KYENK8XL21p6997Wtp8803Ty+//HI67bTT0rHHHptbLiLMq7f2c/XVV+dekMcff3yGZdRbe7r55psb/w9GK3qEuqOPPjp/DR8+fL6ut7YOhNE6+OGHH063/IMPPmhJ3vS9elO38zYMvvTSS7mVqe52rOvko48+yt2SdathZ/U2szL0vlVWWSV/feUrX0kbbbRRGjVqVK6/6IaKOhk/fnye/R1DbGZUbzMrQ++55JJL0pQpU/Ls0hDf162GMcQi3oipt/a0UIcgF6Ewhsk888wzaauttsr1NmHChPx/afSOzOj5NrMy7aitu4zjP764vcJzzz3XWPb000/nsRmjR4+ep8dG1/UWt6Z56qmnGsteeOGF3E1Z11t3ytC7YgxZjGmK289E60V0P3astyjT3KoRLVIR7pvrbWZlmLOWXXbZ/Pi3v/2tUScR9B555JFGmVdffTW99957LfU2szL0ngh81157bfrP//zP/HXqqafm5d/5znfSEUccod76kHfeeadlHHY8l8LDDz/cKPPGG2+kt99+u+X5NrMybalqY59//nm11lprVfvvv3+ebRdf++67b14W65i3ZjTL+IsvvqjWXXfdap999snfR70dcMAB1eqrr15NnTq122XoPXFNv/a1r1WrrrrqdLdQqEUdxO0x9tprr1wn4aCDDsq/M2XKlG6Xoffce++91R//+MeW29Acd9xx1cILL1y98847jTrZcMMNq913373x/+Khhx6ab3MxadKkbpdhznn99denm2Ws3trP/fffn++aUHv//ferLbbYIt/qqTlzbLzxxtUuu+zSWPbtb3+7Wn755VvuCNCdMu2mrQNhPW1/jTXWqEaMGJHvWRffxzLmnX/+53+uNttsszw9P25lEd/H18svv9woE1Pr11xzzVxnUXerrbZa9fjjj7dspztl6B2XXnppfkGKa1zXV/1V30YoxC1I4j+/uB1N3BdylVVWqR599NGWbXWnDL0jbs8U4TveeEWgW3zxxfPjHXfc0VLuhRdeyG+w4v6Qyy67bH5uPvTQQz0uw9wLhOqt/bz99tu5kSKeb/HGd/DgwdX2229f/eUvf2kpF7fYWm+99XK5uK3QiiuuWD3wwAM9LtNu+sU/qc1FV8fzzz+fv49ZP81jYJj7oms3xpF1tOGGG7bMGo4/rejuj8d1112303rrThlm3/vvv5+7djvzpS99qTFjta6TeL7F866reptZGXpPDKV45ZVX0jLLLJNnKnYm6iSem9GlH3USsxpnpQy9L8YQPvroo2nkyJF5lr56a//n29ixY/OwmuaZ+fP7861PBEIAAOYcb+sBAAonEAIAFE4gBAAonEAIAFA4gRAAoHACIQBA4QRCAIDC/f+70QLMR+KzZOND6ZstvPDCaffdd59nxwTQrtyYGpgvDRo0KK2//vpp9dVXbywbNmxYOvvss+fpcQG0Iy2EwHzrsMMOS0ceeWTLsg8++CDdeuutjdC45pprpvXWW6+lTHxs1eOPP5523XXX9MADD6Q333wz7bzzzmnIkCF5/WOPPZbLrLzyyvkjG310H9DXCYRAUeJzuH/729/m7ydOnJjuu+++9OUvfzldd911jc90vueee9J3v/vdHPbic0hXWmmltPXWW+fPpN1rr73y5wrHumeeeSZ/tvCYMWNy6yNAXyUQAvOthx9+OF111VWNn0ePHp3WXnvtlmXxQfYbbbRRuvTSS3OLYvPyCH/HHXdcY9mBBx6Yhg8fnlsYIzxGWNxtt93SSSedlM4777y5eGYAvUsgBOZbTzzxRPrkk08aPy+yyCI5EMZkk0ceeSR3BU+ePDm3AD744IMtgXDAgAHpqKOOavz86aefpmuuuSb98Ic/zC2MVVXlr/jdO++8c66fG0BvEgiBosYQvvzyy2mHHXbIYW7kyJE5JL7xxhtp6NChLeWiC3jBBRds/BzhMVoEI0i+9NJLLWW33HLLOXwmAHOWQAgU5dRTT02jRo1KN9xwQ2PZfvvtlyZNmtRSrl+/fi0/L7bYYvnx6KOPzhNMAOYnbkwNFOWdd97J3ca1cePGpdtvv32mv7fMMsvkiSSdjRWM1kOAvkwLIVCUf/zHf8zjAKNLOLqLI+BFV3B3XHDBBWnHHXfMX3vuuWcen3jLLbekjTfeOJ1++ulz/NgB5hSBEJgv7bvvvmmNNdaYbnlMFIkweNttt+WJI9GFPH78+PThhx82yqyyyio5OHa06aabpmeffTZdcskl+XY1ccuZCJfbbrvtHD8fgDnJJ5UAABTOGEIAgMIJhAAAhRMIAQAKJxACABROIAQAKJxACABQOIEQAKBwAiEAQOEEQgCAwgmEAACFEwgBAAonEAIApLL9Pw2g/Qbkh0FBAAAAAElFTkSuQmCC",
+      "text/plain": [
+       "<Figure size 800x400 with 1 Axes>"
+      ]
+     },
+     "metadata": {},
+     "output_type": "display_data"
+    }
+   ],
+   "source": [
+    "Q1 = df['Fare'].quantile(0.25)\n",
+    "Q3 = df['Fare'].quantile(0.75)\n",
+    "IQR = Q3 - Q1\n",
+    "lower = Q1 - 1.5 * IQR\n",
+    "upper = Q3 + 1.5 * IQR\n",
+    "\n",
+    "outliers = df[(df['Fare'] < lower) | (df['Fare'] > upper)]\n",
+    "print(\"Outliers found in Fare:\", len(outliers))\n",
+    "\n",
+    "plt.figure(figsize=(8,4))\n",
+    "sns.boxplot(x=df['Fare'])\n",
+    "plt.title('Fare - Outlier Detection')\n",
+    "plt.show()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 16,
+   "id": "e5ec5c6d-b018-4e25-a3de-b523054ae85d",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "===== CLEANING SUMMARY =====\n",
+      "Total rows: 891\n",
+      "Total columns: 11\n",
+      "Null values remaining: 0\n",
+      "Duplicates remaining: 0\n",
+      "\n",
+      "✅ Data Cleaning Complete!\n"
+     ]
+    }
+   ],
+   "source": [
+    "print(\"===== CLEANING SUMMARY =====\")\n",
+    "print(\"Total rows:\", df.shape[0])\n",
+    "print(\"Total columns:\", df.shape[1])\n",
+    "print(\"Null values remaining:\", df.isnull().sum().sum())\n",
+    "print(\"Duplicates remaining:\", df.duplicated().sum())\n",
+    "print(\"\\n✅ Data Cleaning Complete!\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 17,
+   "id": "88e82132-9757-44c2-a42a-8e297d7b0923",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "✅ Cleaned dataset saved to Desktop!\n"
+     ]
+    }
+   ],
+   "source": [
+    "df.to_csv(r'C:\\Users\\ELCOT\\Desktop\\cleaned_titanic.csv', index=False)\n",
+    "print(\"✅ Cleaned dataset saved to Desktop!\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "046bd4e4-2ea5-42ae-ac17-862ec0c77078",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "python3.14",
+   "language": "python",
+   "name": "python314"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.14.6"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}
